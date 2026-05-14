@@ -1,0 +1,258 @@
+<!-- ANNOUNCEMENTS VIEW -->
+      <div class="view" id="view-announcements" style="display:none">
+        <div class="top-bar">
+          <div class="top-bar-inner">
+            <h1 class="page-title">📢 Announcements</h1>
+            <div class="top-bar-actions">
+              <button class="top-bar-btn" onclick="quickGenerateAnnouncement('water')" style="background:rgba(91,191,223,0.1);border-color:rgba(91,191,223,0.4);color:var(--ocean-dark)">⚡💧 Quick Water Change</button>
+              <button class="top-bar-btn" onclick="clearExpiredAnnouncements()">🧹 Clear Expired</button>
+              <button class="top-bar-btn" onclick="toggleAnnArchive()" id="annArchiveToggleBtn">📦 Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-area">
+          <div class="ann-layout">
+
+            <!-- LEFT: Create Form + Active List -->
+            <div>
+              <div class="ann-panel">
+                <div class="ann-panel-header">
+                  <div class="ann-panel-title">Create Announcement</div>
+                  <div class="ann-panel-sub">Post a water change schedule or a special day discount for guests</div>
+                </div>
+                <div class="ann-type-tabs">
+                  <button class="ann-tab active" id="annTabWater" onclick="switchAnnTab('water')">💧 Water
+                    Change</button>
+                  <button class="ann-tab" id="annTabDiscount" onclick="switchAnnTab('discount')">🎉 Special
+                    Discount</button>
+                </div>
+                <div class="ann-form-body">
+
+                  <!-- WATER CHANGE FORM -->
+                  <div class="ann-form-section active" id="annFormWater">
+                    <div class="ann-row">
+                      <div class="ann-field">
+                        <label>Scheduled Date *</label>
+                        <input type="date" id="wcDate" />
+                      </div>
+                      <div class="ann-field">
+                        <label>Time</label>
+                        <input type="time" id="wcTime" value="08:00" />
+                      </div>
+                    </div>
+                    <div class="ann-field">
+                      <label>Area / Pool</label>
+                      <select id="wcArea">
+                        <option value="All Pools">🏊 All Pools</option>
+                        <option value="Main Swimming Pool">🏊 Main Swimming Pool</option>
+                        <option value="Kids\'s Pool">🐠 Kids\' Pool</option>
+                        <option value="Ocean Breeze Suite Pool">🛏️ Ocean Breeze Suite Pool</option>
+                        <option value="Coral Cove Room Pool">🏡 Coral Cove Room Pool</option>
+                        <option value="Beach Area">🏖️ Beach Area</option>
+                      </select>
+                    </div>
+                    <div class="ann-field">
+                      <label>Estimated Duration</label>
+                      <select id="wcDuration">
+                        <option value="1–2 hours">1–2 hours</option>
+                        <option value="2–4 hours">2–4 hours</option>
+                        <option value="Half day (4–6 hrs)">Half day (4–6 hrs)</option>
+                        <option value="Full day">Full day</option>
+                      </select>
+                    </div>
+                    <div class="ann-field">
+                      <label>Message to Guests</label>
+                      <textarea id="wcMessage"
+                        placeholder="e.g. Pool will be temporarily closed for scheduled cleaning and water change. We apologize for the inconvenience."></textarea>
+                    </div>
+                    <div class="ann-field">
+                      <label>Notify via</label>
+                      <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap">
+                        <label
+                          style="display:flex;align-items:center;gap:7px;font-size:0.84rem;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer"><input
+                            type="checkbox" id="wcNotifBoard" checked
+                            style="accent-color:var(--ocean);width:15px;height:15px" /> 📋 Notice Board</label>
+                        <label
+                          style="display:flex;align-items:center;gap:7px;font-size:0.84rem;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer"><input
+                            type="checkbox" id="wcNotifEmail"
+                            style="accent-color:var(--ocean);width:15px;height:15px" /> 📧 Email Guests</label>
+                        <label
+                          style="display:flex;align-items:center;gap:7px;font-size:0.84rem;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer"><input
+                            type="checkbox" id="wcNotifSMS" style="accent-color:var(--ocean);width:15px;height:15px" />
+                          💬 SMS</label>
+                      </div>
+                    </div>
+                    <button class="ann-submit-btn" onclick="postAnnouncement('water')">💧 Post Water Change
+                      Notice</button>
+                  </div>
+
+                  <!-- SPECIAL DISCOUNT FORM -->
+                  <div class="ann-form-section" id="annFormDiscount">
+                    <div class="ann-field">
+                      <label>Special Occasion</label>
+                      <div class="ann-holiday-chips" id="holidayChips">
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Valentine\'s Day','💝')">💝 Valentine's
+                          Day</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Christmas','🎄')">🎄 Christmas</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'New Year','🎆')">🎆 New Year</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Easter','🐣')">🐣 Easter</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Fiesta / Local Holiday','🎊')">🎊
+                          Fiesta</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Summer Season','☀️')">☀️ Summer</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Anniversary','🥂')">🥂
+                          Anniversary</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Birthday Promo','🎂')">🎂 Birthday
+                          Promo</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Flash Sale','⚡')">⚡ Flash Sale</span>
+                        <span class="holiday-chip" onclick="selectHoliday(this,'Custom','✨')">✨ Custom</span>
+                      </div>
+                    </div>
+                    <div class="ann-row">
+                      <div class="ann-field">
+                        <label>Promo Name *</label>
+                        <input type="text" id="discTitle" placeholder="e.g. Valentine's Special" />
+                      </div>
+                      <div class="ann-field">
+                        <label>Occasion Emoji</label>
+                        <input type="text" id="discEmoji" placeholder="e.g. 💝" maxlength="4"
+                          style="font-size:1.3rem;text-align:center" />
+                      </div>
+                    </div>
+                    <div class="ann-field">
+                      <label>Discount Type</label>
+                      <div class="discount-type-row">
+                        <div class="disc-type selected" id="discTypePercent" onclick="selectDiscType('percent')">
+                          <div class="disc-type-icon">%</div>
+                          <div>Percentage Off</div>
+                        </div>
+                        <div class="disc-type" id="discTypeFixed" onclick="selectDiscType('fixed')">
+                          <div class="disc-type-icon">₱</div>
+                          <div>Fixed Amount Off</div>
+                        </div>
+                        <div class="disc-type" id="discTypeFree" onclick="selectDiscType('free')">
+                          <div class="disc-type-icon">🎁</div>
+                          <div>Free Add-on</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ann-row" id="discValueRow">
+                      <div class="ann-field">
+                        <label id="discValueLabel">Discount Value *</label>
+                        <input type="number" id="discValue" placeholder="e.g. 20" min="1" />
+                      </div>
+                      <div class="ann-field">
+                        <label>Applies To</label>
+                        <select id="discAppliesTo">
+                          <option>All Venues</option>
+                          <option>Ocean Breeze Suite</option>
+                          <option>Coral Cove Room</option>
+                          <option>Seaside Canopy</option>
+                          <option>All Activities</option>
+                          <option>Total Booking</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="ann-field" id="discFreeRow" style="display:none">
+                      <label>Free Add-on Description *</label>
+                      <input type="text" id="discFreeDesc" placeholder="e.g. Free snorkeling session for 2" />
+                    </div>
+                    <div class="ann-row">
+                      <div class="ann-field">
+                        <label>Valid From *</label>
+                        <input type="date" id="discFrom" />
+                      </div>
+                      <div class="ann-field">
+                        <label>Valid Until *</label>
+                        <input type="date" id="discUntil" />
+                      </div>
+                    </div>
+                    <div class="ann-field">
+                      <label>Promo Code <span
+                          style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.75rem">(optional)</span></label>
+                      <div style="display:flex;gap:8px">
+                        <input type="text" id="discCode" placeholder="e.g. LOVE2025"
+                          style="text-transform:uppercase;font-family:'Courier New',monospace;font-weight:700;letter-spacing:0.1em;flex:1" />
+                        <button onclick="generatePromoCode()"
+                          style="padding:0 14px;border:1.5px solid rgba(91,191,223,0.35);border-radius:10px;background:var(--sky);color:var(--ocean-dark);font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Jost',sans-serif">🎲
+                          Generate</button>
+                      </div>
+                    </div>
+                    <div class="ann-field">
+                      <label>Message to Guests</label>
+                      <textarea id="discMessage"
+                        placeholder="e.g. Celebrate love with us! Book any room this Valentine's weekend and enjoy a special discount."></textarea>
+                    </div>
+                    <button class="ann-submit-btn"
+                      style="background:linear-gradient(135deg,#f0a500,#d4850a);box-shadow:0 6px 18px rgba(240,165,0,0.3)"
+                      onclick="postAnnouncement('discount')">🎉 Post Special Discount</button>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Active Announcements list -->
+              <div class="ann-panel" style="margin-top:24px">
+                <div class="ann-panel-header"
+                  style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+                  <div>
+                    <div class="ann-panel-title">Posted Announcements</div>
+                    <div class="ann-panel-sub">All notices sorted by date</div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button class="ann-filter-btn active" id="afAll"
+                      onclick="filterAnnouncements('all',this)">All</button>
+                    <button class="ann-filter-btn" id="afWater" onclick="filterAnnouncements('water',this)">💧
+                      Water</button>
+                    <button class="ann-filter-btn" id="afDiscount" onclick="filterAnnouncements('discount',this)">🎉
+                      Discount</button>
+                  </div>
+                </div>
+                <div style="padding:20px 24px">
+                  <div class="ann-list-wrap" id="annListWrap"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Preview Panel -->
+            <div>
+              <div class="ann-preview-panel">
+                <div class="ann-preview-title">📋 Guest Notice Board</div>
+                <div class="ann-preview-sub">Live preview of what guests will see</div>
+                <div id="annPreviewList">
+                  <div class="ann-empty">
+                    <div class="ann-empty-icon">📭</div>
+                    <div style="font-size:0.85rem">No active announcements yet</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ANNOUNCEMENT ARCHIVE (hidden by default) -->
+          <div id="annArchiveSection" style="display:none;margin-top:24px">
+            <div class="ann-panel">
+              <div class="ann-panel-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+                <div>
+                  <div class="ann-panel-title">📦 Announcement Archive</div>
+                  <div class="ann-panel-sub">Past announcements that were cleared or removed</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="ann-filter-btn active" id="afArchAll" onclick="filterAnnArchive('all',this)">All</button>
+                  <button class="ann-filter-btn" id="afArchWater" onclick="filterAnnArchive('water',this)">💧 Water</button>
+                  <button class="ann-filter-btn" id="afArchDiscount" onclick="filterAnnArchive('discount',this)">🎉 Discount</button>
+                  <button class="top-bar-btn" onclick="clearAnnArchive()" style="font-size:0.73rem;padding:6px 12px">🗑 Clear All</button>
+                </div>
+              </div>
+              <div style="padding:20px 24px">
+                <div class="ann-list-wrap" id="annArchiveListWrap"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- POS VIEW -->
+      
